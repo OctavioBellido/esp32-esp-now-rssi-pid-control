@@ -1,0 +1,24 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Control PID · ESP-NOW</title><link rel="stylesheet" href="/estilo.css">
+<nav><div class="wrap row"><strong><svg width="33" height="33" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#007568"/><path d="M5 18h5l4-9 6 16 4-10 2 3h3" fill="none" stroke="white" stroke-linejoin="round" stroke-width="2.2"/></svg> PID <span>/</span> ESP-NOW</strong>
+<div class="switch"><button class="on" id="live">Control en tiempo real</button><button id="compare">Comparación experimental</button></div><div id="link">Conectando…</div></div></nav>
+<main class="wrap"><section id="control">
+<header class="row"><div><h1>Control PID de potencia en un enlace inalámbrico ESP-NOW</h1><small>ESP32-S3 → ESP32 &nbsp; / &nbsp; Canal 6 · 2,4 GHz &nbsp; / &nbsp; <span id="info">Esperando datos</span></small></div><button id="pause">Ⅱ &nbsp; Pausar vista</button></header>
+<div id="kpis"></div>
+<div id="layout"><div id="graficas">
+<article><div class="row"><h2>Respuesta del sistema <small>· dBm</small></h2><div class="leyenda"><i class="dash"></i>Referencia<i></i>Filtrado<label><input type="checkbox" id="raw" checked> Instantáneo</label></div></div><canvas id="rss"></canvas></article>
+<article><div class="row"><h2>Acción del controlador <small>· dBm</small></h2><div class="leyenda"><i class="orange"></i>Potencia TX <b></b>Saturación</div></div><canvas id="power"></canvas></article>
+<div class="row toolbar"><div class="switch" id="tiempos"></div><div><button id="mark">＋ Perturbación</button> <button id="unmark">Retirada</button></div></div>
+</div><aside><div class="row"><h2>Controlador</h2><span id="mode">—</span></div>
+<div class="led"><em></em><div><small>LED RGB · S3</small><div id="state">Sin conexión</div></div></div>
+<form id="config"><div id="modes" class="switch"></div>
+<div class="two"><label>Referencia · dBm<input id="ref" type="number" min="-95" max="-15" step=".1"></label><label>TX manual · dBm<input id="manual" type="number" min="5" max="15"></label></div>
+<div class="three"><label>Kp<input id="kp" type="number" min="0" max="5" step=".001"></label><label>Ki<input id="ki" type="number" min="0" max="10" step=".001"></label><label>Kd<input id="kd" type="number" min="0" max="1" step=".001"></label></div>
+<div class="two"><label>Filtro τ · s<input id="tau" type="number" min=".03" max="3" step=".001"></label><label>Tolerancia · dB<input id="tol" type="number" min=".25" max="8" step=".01"></label></div>
+<button class="primary" id="apply">Aplicar cambios</button></form>
+<div class="two"><button id="start">▶ Iniciar</button><button id="stop">■ Detener</button><button id="reset">↻ Reiniciar</button><a id="csv">↓ Exportar CSV</a></div></aside></div>
+<details><summary>Diagnóstico del enlace y términos del controlador</summary><p id="diag"></p></details>
+</section>
+<section id="analysis" hidden><header class="row"><div><h1>Comparación experimental</h1><small>Ensayos independientes · Tiempo relativo al inicio de cada registro · Escala común</small></div><button id="overlay">Superponer curvas</button></header>
+<div class="row" id="options"><div><select id="left"></select> <select id="right"></select></div><label><input type="checkbox" id="third"> Añadir tercer ensayo</label><select id="extra" hidden></select><button id="zoom">Ampliar</button></div>
+<div id="charts"></div><article id="results"></article><p id="conditions"></p></section>
+<div id="alert" hidden></div></main><script src="/app.js"></script><script src="/comparar.js"></script></html>
